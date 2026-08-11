@@ -52,3 +52,28 @@ Cypress.Commands.add('geraToken', (email, senha) => {
             return response.body.user.id
         })
  })
+ 
+ Cypress.Commands.add('cadastrarLivro', (token) => {
+    cy.api({
+        method: 'POST',
+        url: 'books',
+        headers: { 'Authorization': token },
+        body: {
+            "title": `Livro para Deletar ${Date.now()}`,
+            "author": "Autor Teste",
+            "description": "Descrição temporária",
+            "category": "Literatura Brasileira",
+            "isbn": "978-85-260-1320-6",
+            "editor": "Editora Teste",
+            "language": "Português",
+            "publication_year": 2024,
+            "pages": 150,
+            "format": "Físico",
+            "total_copies": 2,
+            "available_copies": 2
+        }
+    }).then(response => {
+        expect(response.status).to.equal(201)
+        return response.body.book.id
+    })
+})
